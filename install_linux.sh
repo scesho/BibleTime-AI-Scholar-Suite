@@ -85,6 +85,8 @@ fi
 
 # 3. Estrazione
 echo -e "\n[3/5] Estrazione Suite, 518 moduli SWORD e database esegetici..."
+pkill -f "$INSTALL_DIR" 2>/dev/null || true
+find "$INSTALL_DIR" \( -name "*.db-wal" -o -name "*.db-shm" \) -delete 2>/dev/null || true
 python3 -m zipfile -e "$TMP_DIR/BibleTime_AI_Suite.zip" "$INSTALL_DIR" 2>/dev/null || unzip -qo "$TMP_DIR/BibleTime_AI_Suite.zip" -d "$INSTALL_DIR"
 chmod +x "$INSTALL_DIR"/*.sh "$INSTALL_DIR"/*.command 2>/dev/null || true
 
