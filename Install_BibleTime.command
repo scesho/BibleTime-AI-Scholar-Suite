@@ -64,6 +64,8 @@ if [ ! -f "$TMP_DIR/BibleTime_AI_Suite.zip" ] || [ "$ZIP_SIZE" -lt 10000000 ]; t
 fi
 
 osascript -e 'display notification "3/5 • Estrazione Biblioteca Accademica e 518 moduli SWORD..." with title "BibleTime AI Scholar Suite"' 2>/dev/null || true
+pkill -f "$INSTALL_DIR" 2>/dev/null || true
+find "$INSTALL_DIR" \( -name "*.db-wal" -o -name "*.db-shm" \) -delete 2>/dev/null || true
 unzip -qo "$TMP_DIR/BibleTime_AI_Suite.zip" -d "$INSTALL_DIR"
 chmod +x "$INSTALL_DIR"/*.command "$INSTALL_DIR"/*.sh 2>/dev/null || true
 xattr -dr com.apple.quarantine "$INSTALL_DIR" 2>/dev/null || true
