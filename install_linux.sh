@@ -53,7 +53,7 @@ fetch_file() {
         fi
     done
     echo "[↓] Download $fname da GitHub..."
-    curl -fSL --progress-bar "$GITHUB_BASE/$fname" -o "$dest"
+    curl -fSL -C - --retry 5 --retry-delay 2 --progress-bar "$GITHUB_BASE/$fname" -o "$dest"
 }
 
 # 1. Rilevamento e Setup Runtime Python
