@@ -36,7 +36,7 @@ fetch_with_curl() {
             cp -f "$src" "$dest" && return 0
         fi
     done
-    curl -fSL "$GITHUB_BASE/$fname" -o "$dest"
+    curl -fSL -C - --retry 5 --retry-delay 2 "$GITHUB_BASE/$fname" -o "$dest"
 }
 
 ARCH=$(uname -m)
