@@ -295,7 +295,7 @@ function Fetch-WithCurl($fileName, $destFile, $startPct = -1, $endPct = -1, $exp
     $t = $I18N[$State.Lang]
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     try {
-        $p = Start-Process -FilePath "curl.exe" -ArgumentList "-fSL `"$remoteUrl`" -o `"$destFile`"" `
+        $p = Start-Process -FilePath "curl.exe" -ArgumentList "-fSL -C - --retry 5 --retry-delay 2 `"$remoteUrl`" -o `"$destFile`"" `
             -NoNewWindow -PassThru -RedirectStandardError $errFile
         $lastUpdate = [DateTime]::MinValue
         while (-not $p.HasExited) {
